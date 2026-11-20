@@ -1,0 +1,105 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "v06_3356868e",
+  "position": {
+    "x": 420,
+    "y": 110,
+    "z": 6000,
+    "width": 420,
+    "height": 290,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "inventory_policy"
+                    }
+                  },
+                  "Property": "abc"
+                }
+              },
+              "queryRef": "inventory_policy.abc",
+              "nativeQueryRef": "abc"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "inventory_policy"
+                    }
+                  },
+                  "Property": "Target service level"
+                }
+              },
+              "queryRef": "inventory_policy.Target service level",
+              "nativeQueryRef": "Target service level"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "inventory_policy"
+                    }
+                  },
+                  "Property": "Holdout service level"
+                }
+              },
+              "queryRef": "inventory_policy.Holdout service level",
+              "nativeQueryRef": "Holdout service level"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "inventory_policy"
+                    }
+                  },
+                  "Property": "Holdout service level (normal z)"
+                }
+              },
+              "queryRef": "inventory_policy.Holdout service level (normal z)",
+              "nativeQueryRef": "Holdout service level (normal z)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Service level: target versus holdout'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

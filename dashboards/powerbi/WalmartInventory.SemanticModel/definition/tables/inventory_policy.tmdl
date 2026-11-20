@@ -1,0 +1,151 @@
+table inventory_policy
+
+	measure 'Item-stores' = COUNTROWS(inventory_policy)
+		formatString: #,0
+		displayFolder: Inventory
+
+	measure 'Safety stock value ($)' = SUM(inventory_policy[safety_stock_value])
+		formatString: \$#,0
+		displayFolder: Inventory
+
+	measure 'Cycle stock value ($)' = SUM(inventory_policy[cycle_stock_value])
+		formatString: \$#,0
+		displayFolder: Inventory
+
+	measure 'Annual inventory cost ($)' = SUM(inventory_policy[annual_cost])
+		formatString: \$#,0
+		displayFolder: Inventory
+
+	measure 'Holdout service level' = AVERAGE(inventory_policy[coverage_calibrated])
+		formatString: 0.0%
+		displayFolder: Inventory
+
+	measure 'Holdout service level (normal z)' = AVERAGE(inventory_policy[coverage_normal])
+		formatString: 0.0%
+		displayFolder: Inventory
+
+	measure 'Target service level' = AVERAGE(inventory_policy[service_level])
+		formatString: 0.0%
+		displayFolder: Inventory
+
+	column id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: id
+
+	column item_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_id
+
+	column dept_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: dept_id
+
+	column cat_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: cat_id
+
+	column store_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: store_id
+
+	column abc
+		dataType: string
+		summarizeBy: none
+		sourceColumn: abc
+
+	column xyz
+		dataType: string
+		summarizeBy: none
+		sourceColumn: xyz
+
+	column price
+		dataType: double
+		formatString: \$#,0.00
+		summarizeBy: sum
+		sourceColumn: price
+
+	column mean_daily_forecast
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: mean_daily_forecast
+
+	column sigma_lt
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: sigma_lt
+
+	column service_level
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: service_level
+
+	column safety_factor
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: safety_factor
+
+	column safety_stock
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: safety_stock
+
+	column reorder_point
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: reorder_point
+
+	column eoq
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: eoq
+
+	column safety_stock_value
+		dataType: double
+		formatString: \$#,0
+		summarizeBy: sum
+		sourceColumn: safety_stock_value
+
+	column cycle_stock_value
+		dataType: double
+		formatString: \$#,0
+		summarizeBy: sum
+		sourceColumn: cycle_stock_value
+
+	column annual_cost
+		dataType: double
+		formatString: \$#,0.00
+		summarizeBy: sum
+		sourceColumn: annual_cost
+
+	column coverage_calibrated
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: sum
+		sourceColumn: coverage_calibrated
+
+	column coverage_normal
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: sum
+		sourceColumn: coverage_normal
+
+	column revenue_52w
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: revenue_52w
+
+	partition inventory_policy = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "inventory_policy.csv"), [Delimiter=",", Columns=21, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"id", type text}, {"item_id", type text}, {"dept_id", type text}, {"cat_id", type text}, {"store_id", type text}, {"abc", type text}, {"xyz", type text}, {"price", type number}, {"mean_daily_forecast", type number}, {"sigma_lt", type number}, {"service_level", type number}, {"safety_factor", type number}, {"safety_stock", type number}, {"reorder_point", type number}, {"eoq", type number}, {"safety_stock_value", type number}, {"cycle_stock_value", type number}, {"annual_cost", type number}, {"coverage_calibrated", type number}, {"coverage_normal", type number}, {"revenue_52w", type number}}, "en-US")
+				in
+				    Typed
+

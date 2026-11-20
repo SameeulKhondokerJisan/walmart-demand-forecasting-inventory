@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "v08_f2b299f1",
+  "position": {
+    "x": 10,
+    "y": 410,
+    "z": 8000,
+    "width": 620,
+    "height": 300,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_store"
+                    }
+                  },
+                  "Property": "store_id"
+                }
+              },
+              "queryRef": "dim_store.store_id",
+              "nativeQueryRef": "store_id"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "stockout_runs"
+                    }
+                  },
+                  "Property": "cat_id"
+                }
+              },
+              "queryRef": "stockout_runs.cat_id",
+              "nativeQueryRef": "cat_id"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "stockout_runs"
+                    }
+                  },
+                  "Property": "Estimated lost revenue ($)"
+                }
+              },
+              "queryRef": "stockout_runs.Estimated lost revenue ($)",
+              "nativeQueryRef": "Estimated lost revenue ($)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Likely stockouts: estimated lost revenue by store'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

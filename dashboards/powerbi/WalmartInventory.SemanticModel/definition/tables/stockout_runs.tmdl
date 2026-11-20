@@ -1,0 +1,83 @@
+table stockout_runs
+
+	measure 'Likely stockouts' = COUNTROWS(stockout_runs)
+		formatString: #,0
+		displayFolder: Stockouts
+
+	measure 'Estimated lost revenue ($)' = SUM(stockout_runs[lost_revenue])
+		formatString: \$#,0
+		displayFolder: Stockouts
+
+	column id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: id
+
+	column store_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: store_id
+
+	column dept_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: dept_id
+
+	column cat_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: cat_id
+
+	column start_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: start_date
+
+	column end_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: end_date
+
+	column days
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: days
+
+	column rate_before
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: rate_before
+
+	column price
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: price
+
+	column lost_units
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: lost_units
+
+	column lost_revenue
+		dataType: double
+		formatString: \$#,0
+		summarizeBy: sum
+		sourceColumn: lost_revenue
+
+	column open_at_end
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: open_at_end
+
+	partition stockout_runs = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "stockout_runs.csv"), [Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"id", type text}, {"store_id", type text}, {"dept_id", type text}, {"cat_id", type text}, {"start_date", type datetime}, {"end_date", type datetime}, {"days", Int64.Type}, {"rate_before", type number}, {"price", type number}, {"lost_units", type number}, {"lost_revenue", type number}, {"open_at_end", Int64.Type}}, "en-US")
+				in
+				    Typed
+

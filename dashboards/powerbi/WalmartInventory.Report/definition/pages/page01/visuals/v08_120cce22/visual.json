@@ -1,0 +1,101 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "v08_120cce22",
+  "position": {
+    "x": 850,
+    "y": 410,
+    "z": 8000,
+    "width": 420,
+    "height": 300,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "backtest_scores"
+                    }
+                  },
+                  "Property": "test_days"
+                }
+              },
+              "queryRef": "backtest_scores.test_days",
+              "nativeQueryRef": "test_days"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "backtest_scores"
+                    }
+                  },
+                  "Property": "model"
+                }
+              },
+              "queryRef": "backtest_scores.model",
+              "nativeQueryRef": "model"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "backtest_scores"
+                    }
+                  },
+                  "Property": "wrmsse"
+                }
+              },
+              "queryRef": "backtest_scores.wrmsse",
+              "nativeQueryRef": "wrmsse"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "backtest_scores"
+                    }
+                  },
+                  "Property": "wape"
+                }
+              },
+              "queryRef": "backtest_scores.wape",
+              "nativeQueryRef": "wape"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Backtest scores (M5 WRMSSE, lower is better)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

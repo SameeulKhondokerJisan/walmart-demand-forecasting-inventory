@@ -1,0 +1,15 @@
+duckdb==2.0.0
+pandas==2.3.3
+numpy==2.5.5
+scipy==1.18.1
+lightgbm==4.7.0
+linearmodels==7.1
+statsmodels==0.15.0
+matplotlib==3.11.2
+openpyxl==3.1.5
+jsonschema==4.26.0
+nbformat==5.11.1
+nbclient==0.11.0
+ipykernel==7.4.0
+pytest==9.2.0
+certifi>=2024.0

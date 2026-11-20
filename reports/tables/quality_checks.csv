@@ -1,0 +1,15 @@
+rule,severity,failures
+"sales_wide has 30,490 item-store series",hard,0
+series id is unique,hard,0
+"calendar covers 1,969 consecutive days",hard,0
+calendar NA values read as NULL (no literal 'NA' events),hard,0
+"sales history covers days 1 to 1,941",hard,0
+"holdout has 28 days (1,942 to 1,969) for every series on sale",hard,0
+"holdout file lists the same 30,490 series",hard,0
+units are never negative,hard,0
+prices are positive,hard,0
+"price rows are unique per store, item and week",hard,0
+every price week exists in the calendar,hard,0
+sales with no price for that week,soft,0
+item-store days after first sale with no price (not on sale),soft,0
+series that never sold in the history,soft,0

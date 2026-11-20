@@ -1,0 +1,78 @@
+table fact_forecast_store_category
+
+	measure 'Actual units (forecast days)' = SUM(fact_forecast_store_category[actual_units])
+		formatString: #,0
+		displayFolder: Forecast
+
+	measure 'LightGBM forecast' = SUM(fact_forecast_store_category[lgbm_units])
+		formatString: #,0
+		displayFolder: Forecast
+
+	measure 'Seasonal naive forecast' = SUM(fact_forecast_store_category[snaive_units])
+		formatString: #,0
+		displayFolder: Forecast
+
+	measure 'Forecast WAPE (store-category-day)' = DIVIDE(SUMX(fact_forecast_store_category, ABS(fact_forecast_store_category[actual_units] - fact_forecast_store_category[lgbm_units])), [Actual units (forecast days)])
+		formatString: 0.0%
+		displayFolder: Forecast
+
+	measure 'Forecast bias %' = DIVIDE([LightGBM forecast] - [Actual units (forecast days)], [Actual units (forecast days)])
+		formatString: 0.0%
+		displayFolder: Forecast
+
+	column fold
+		dataType: string
+		summarizeBy: none
+		sourceColumn: fold
+
+	column origin
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: origin
+
+	column store_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: store_id
+
+	column cat_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: cat_id
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: date
+
+	column d_num
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: d_num
+
+	column actual_units
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: actual_units
+
+	column lgbm_units
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: lgbm_units
+
+	column snaive_units
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: snaive_units
+
+	partition fact_forecast_store_category = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_forecast_store_category.csv"), [Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"fold", type text}, {"origin", Int64.Type}, {"store_id", type text}, {"cat_id", type text}, {"date", type datetime}, {"d_num", Int64.Type}, {"actual_units", type number}, {"lgbm_units", type number}, {"snaive_units", type number}}, "en-US")
+				in
+				    Typed
+

@@ -1,0 +1,23 @@
+table dim_store
+
+	column store_id
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: store_id
+
+	column state_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: state_id
+
+	partition dim_store = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_store.csv"), [Delimiter=",", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"store_id", type text}, {"state_id", type text}}, "en-US")
+				in
+				    Typed
+

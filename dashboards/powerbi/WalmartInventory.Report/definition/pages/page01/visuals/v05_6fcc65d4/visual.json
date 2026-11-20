@@ -1,0 +1,105 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "v05_6fcc65d4",
+  "position": {
+    "x": 10,
+    "y": 110,
+    "z": 5000,
+    "width": 830,
+    "height": 290,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_date"
+                    }
+                  },
+                  "Property": "date"
+                }
+              },
+              "queryRef": "dim_date.date",
+              "nativeQueryRef": "date"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_forecast_store_category"
+                    }
+                  },
+                  "Property": "Actual units (forecast days)"
+                }
+              },
+              "queryRef": "fact_forecast_store_category.Actual units (forecast days)",
+              "nativeQueryRef": "Actual units (forecast days)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_forecast_store_category"
+                    }
+                  },
+                  "Property": "LightGBM forecast"
+                }
+              },
+              "queryRef": "fact_forecast_store_category.LightGBM forecast",
+              "nativeQueryRef": "LightGBM forecast"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_forecast_store_category"
+                    }
+                  },
+                  "Property": "Seasonal naive forecast"
+                }
+              },
+              "queryRef": "fact_forecast_store_category.Seasonal naive forecast",
+              "nativeQueryRef": "Seasonal naive forecast"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Forecast versus actual units, three 28-day backtest folds'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

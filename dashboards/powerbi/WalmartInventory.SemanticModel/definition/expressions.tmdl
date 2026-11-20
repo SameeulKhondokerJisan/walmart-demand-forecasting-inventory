@@ -1,0 +1,3 @@
+expression DataFolder = "C:\path\to\walmart-demand-forecasting-inventory\dashboards\powerbi\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	annotation PBI_ResultType = Text
+

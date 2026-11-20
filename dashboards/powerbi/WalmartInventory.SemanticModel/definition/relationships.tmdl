@@ -1,0 +1,23 @@
+relationship 1af53a02-ae70-47ed-a66d-bf57b07040b6
+	fromColumn: fact_daily_store_category.date
+	toColumn: dim_date.date
+
+relationship 6838f71a-0f6a-49f3-8dbd-f3a8d41097e1
+	fromColumn: fact_daily_store_category.store_id
+	toColumn: dim_store.store_id
+
+relationship 1c3bee84-1305-49e5-b3a4-fbd44aaf9e7f
+	fromColumn: fact_forecast_store_category.date
+	toColumn: dim_date.date
+
+relationship 4730f3fe-806d-48cc-a6d1-f28319842723
+	fromColumn: fact_forecast_store_category.store_id
+	toColumn: dim_store.store_id
+
+relationship 43e163ff-6eb0-4be8-a788-577bd90b617d
+	fromColumn: inventory_policy.store_id
+	toColumn: dim_store.store_id
+
+relationship c2b09111-717b-422a-8cfe-6b6e118f9a91
+	fromColumn: stockout_runs.store_id
+	toColumn: dim_store.store_id

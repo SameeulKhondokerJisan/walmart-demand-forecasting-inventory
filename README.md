@@ -117,3 +117,7 @@ stored in this repository.
   weeks and the changes coincide with seasonal demand shifts (see `docs/methodology.md`).
 * The SNAP effect is identified from timing differences between three states; it is an association with strong
   controls, not a randomized estimate.
+
+## License
+
+Code, SQL and documentation are released under the [MIT License](LICENSE). The data is not covered by this license: it belongs to the publishers listed under Data and remains under their terms.

@@ -1,5 +1,7 @@
 # Walmart M5: Demand Forecasting and Inventory Policy
 
+[![CI](https://github.com/SameeulKhondokerJisan/walmart-demand-forecasting-inventory/actions/workflows/ci.yml/badge.svg)](https://github.com/SameeulKhondokerJisan/walmart-demand-forecasting-inventory/actions/workflows/ci.yml)
+
 **How much stock should 10 Walmart stores hold for 3,049 products, and how much does a better
 forecast change that?** This project forecasts daily unit sales for 30,490 item-store series (Walmart's
 M5 data, 2011-01-29 to 2016-06-19), scores the forecasts with the official M5 metric on the
@@ -83,6 +85,8 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 make all        # download data, build warehouse, backtest, policy, notebook, tests (about 15 minutes)
 ```
+
+The unit tests run without the data download (`make test`, a few seconds). GitHub Actions runs them, with `ruff check .`, on every push and pull request.
 
 ## Project structure
 

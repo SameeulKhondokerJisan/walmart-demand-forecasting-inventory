@@ -81,11 +81,11 @@ def render(results: dict) -> None:
          f"and {_p(b['share_series_over_half_zero_days'], 0)} of item-stores have zero sales on more than half of all "
          f"days. Revenue is concentrated: {cls['A']['series']:,} class A item-stores ({_p(a_share, 0)} of all) make "
          f"80% of 52-week revenue."),
-        (f"**The textbook safety-stock formula misses its service targets.** With normal-theory z values, the "
-         f"share of 7-day lead-time windows without a stockout on the test period was "
+        ("**The textbook safety-stock formula misses its service targets.** With normal-theory z values, the "
+         "share of 7-day lead-time windows without a stockout on the test period was "
          + ", ".join(f"{_p(cls[c]['achieved_normal'])} for class {c} (target {_p(cls[c]['target_service_level'], 0)})"
                      for c in "ABC")
-         + f". Forecast errors are skewed, so the normal z under-protects"
+         + ". Forecast errors are skewed, so the normal z under-protects"
          + ((" in class " if len(under) == 1 else " in classes ") + join(under) + "." if under else ".")),
         (f"**Calibrated safety factors {'meet' if len(met) == 3 else 'move closer to'} the targets.** Factors read "
          f"from the empirical error distribution of an earlier fold ({factor_txt}) achieved "
@@ -104,8 +104,8 @@ def render(results: dict) -> None:
          f"{worst_stores}."),
     ]
     recs = [
-        f"Use the global LightGBM model for replenishment forecasts, retrained weekly on a rolling 52-week window, "
-        f"and track WRMSSE and bias by department every week (Power BI page 1).",
+        "Use the global LightGBM model for replenishment forecasts, retrained weekly on a rolling 52-week window, "
+        "and track WRMSSE and bias by department every week (Power BI page 1).",
         f"Set safety stock from the empirical error distribution per ABC class (factors {cls['A']['safety_factor']:.2f} / "
         f"{cls['B']['safety_factor']:.2f} / {cls['C']['safety_factor']:.2f} for A / B / C) instead of normal z, "
         f"and re-measure the factors each quarter.",

@@ -14,7 +14,6 @@ from openpyxl import Workbook
 from openpyxl.comments import Comment
 from openpyxl.formatting.rule import CellIsRule
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
-from openpyxl.utils import get_column_letter
 
 from src import config
 from src.inventory import CLASSES, GRID
@@ -223,7 +222,7 @@ def build(results: dict, policy: pd.DataFrame) -> str:
         if total == "sum":
             _c(po, f"E{r}", f"=SUM(B{r}:D{r})", BLACK, fmt)
         elif total == "turns":
-            _c(po, f"E{r}", f"=IFERROR('Class data'!E7/E13,0)", BLACK, fmt)
+            _c(po, f"E{r}", "=IFERROR('Class data'!E7/E13,0)", BLACK, fmt)
         _c(po, f"F{r}", note, italic=True)
     po.conditional_formatting.add("B22:D22", CellIsRule(operator="lessThan", formula=["0"],
                                                         font=Font(name=ARIAL, color="C00000", bold=True)))

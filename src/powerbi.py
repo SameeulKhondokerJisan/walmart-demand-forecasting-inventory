@@ -168,12 +168,15 @@ def render_preview() -> None:
     fig = plt.figure(figsize=(16, 9), facecolor="#f3f2f1")
     for i, (label, value) in enumerate(kpis.items()):
         ax = fig.add_axes([0.01 + i * 0.2475, 0.86, 0.237, 0.12])
-        ax.set_facecolor("white"); ax.set_xticks([]); ax.set_yticks([])
+        ax.set_facecolor("white")
+        ax.set_xticks([])
+        ax.set_yticks([])
         ax.text(0.5, 0.58, value, ha="center", va="center", fontsize=22, fontweight="bold", color="#252423")
         ax.text(0.5, 0.2, label, ha="center", va="center", fontsize=10, color="#605e5c")
     mat = p.pivot_table(index="abc", columns="xyz", values="id", aggfunc="count").reindex(
         index=["A", "B", "C"], columns=["X", "Y", "Z"]).fillna(0)
-    ax = fig.add_axes([0.03, 0.47, 0.27, 0.33]); ax.axis("off")
+    ax = fig.add_axes([0.03, 0.47, 0.27, 0.33])
+    ax.axis("off")
     ax.set_title("Item-stores by ABC and XYZ class", loc="left", fontsize=11)
     tbl = ax.table(cellText=[[f"{int(v):,}" for v in row] for row in mat.to_numpy()], rowLabels=mat.index,
                    colLabels=mat.columns, loc="center", cellLoc="center")
@@ -185,23 +188,29 @@ def render_preview() -> None:
                                     ("coverage_normal", "#E66C37")]):
         ax.bar([i + (j - 1) * 0.27 for i in x], svc[c], 0.27, color=color,
                label=["Target", "Holdout (calibrated)", "Holdout (normal z)"][j])
-    ax.set_xticks(list(x), svc.index); ax.set_ylim(50, 100)
+    ax.set_xticks(list(x), svc.index)
+    ax.set_ylim(50, 100)
     ax.legend(fontsize=8, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=3)
     ax.set_title("Service level: target versus holdout (%)", loc="left", fontsize=11)
     ss = p.groupby("store_id").safety_stock_value.sum().sort_values() / 1e3
-    ax = fig.add_axes([0.70, 0.47, 0.28, 0.33]); ax.barh(ss.index, ss.values, color="#118DFF")
+    ax = fig.add_axes([0.70, 0.47, 0.28, 0.33])
+    ax.barh(ss.index, ss.values, color="#118DFF")
     ax.set_title("Safety stock value by store ($ thousands)", loc="left", fontsize=11)
     lost = r.groupby("store_id").lost_revenue.sum().sort_values() / 1e6
-    ax = fig.add_axes([0.05, 0.05, 0.42, 0.34]); ax.barh(lost.index, lost.values, color="#118DFF")
+    ax = fig.add_axes([0.05, 0.05, 0.42, 0.34])
+    ax.barh(lost.index, lost.values, color="#118DFF")
     ax.set_title("Likely stockouts: estimated lost revenue by store, all years ($ millions)", loc="left", fontsize=11)
     top = p.sort_values("revenue_52w", ascending=False).head(8)
-    ax = fig.add_axes([0.52, 0.05, 0.46, 0.34]); ax.axis("off")
+    ax = fig.add_axes([0.52, 0.05, 0.46, 0.34])
+    ax.axis("off")
     ax.set_title("Item-store policy (top revenue)", loc="left", fontsize=11)
     t = ax.table(cellText=[[row.id, row.abc, f"{row.reorder_point:,.0f}", f"{row.safety_stock:,.0f}", f"{row.eoq:,.0f}",
                             f"{row.safety_stock_value:,.0f}"] for row in top.itertuples()],
                  colLabels=["id", "abc", "reorder_point", "safety_stock", "eoq", "safety_stock_value"],
                  loc="center", cellLoc="center")
-    t.auto_set_font_size(False); t.set_fontsize(8); t.scale(1, 1.6)
+    t.auto_set_font_size(False)
+    t.set_fontsize(8)
+    t.scale(1, 1.6)
     for a in fig.axes[4:]:
         a.spines[["top", "right"]].set_visible(False)
     fig.text(0.99, 0.005, "Python preview of the Power BI 'Inventory health' page layout (same data and measures)",
